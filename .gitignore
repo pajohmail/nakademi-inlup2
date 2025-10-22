@@ -1,0 +1,51 @@
+# MatteProfessor - Git Ignore File
+
+# Känsliga konfigurationsfiler
+config.php
+*.env
+.env
+
+# API-loggar och temporära filer
+api_logs.txt
+rate_limit.json
+*.log
+
+# PHP-sessions
+sessions/
+tmp/
+
+# IDE och editor-filer
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS-genererade filer
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node.js (om du använder npm/yarn)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Backup-filer
+*.bak
+*.backup
+*.old
+
+# Kompilerade filer
+*.min.js
+*.min.css
+
+# Lokala utvecklingsfiler
+local/
+dev/
+test/

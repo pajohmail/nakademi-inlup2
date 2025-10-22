@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatteProfessor - Din digitala matematiklärare</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <div class="header-professor">
+                        <div class="header-avatar">👨‍🏫</div>
+                        <span class="math-symbol">📐</span>
+                    </div>
+                    MatteProfessor
+                </h1>
+                <p class="app-subtitle">Din snälla digitala matematiklärare för åk 7-9</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Container -->
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <div class="professor-avatar">
+                            <div class="professor-face">
+                                <div class="professor-eyes">
+                                    <div class="eye left-eye"></div>
+                                    <div class="eye right-eye"></div>
+                                </div>
+                                <div class="professor-smile"></div>
+                                <div class="professor-glasses"></div>
+                            </div>
+                            <div class="professor-hat">🎓</div>
+                        </div>
+                        <div class="message-content">
+                            <h3>Hej! Jag är din MatteProfessor 👋</h3>
+                            <p>Jag hjälper dig gärna med matematik! Ställ vilken mattefråga som helst - algebra, geometri, statistik eller något annat. Jag förklarar alltid steg-för-steg så att du förstår!</p>
+                            <div class="quick-examples">
+                                <p><strong>Prova att fråga:</strong></p>
+                                <ul>
+                                    <li>"Hur löser jag ekvationen 2x + 5 = 13?"</li>
+                                    <li>"Vad är arean av en cirkel med radie 5 cm?"</li>
+                                    <li>"Förklara procent och hur man räknar ut det"</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Ställ din mattefråga här..." 
+                            rows="2"
+                        ></textarea>
+                        <button id="sendButton" class="send-button">
+                            <span class="send-icon">📤</span>
+                        </button>
+                    </div>
+                    <div class="input-hint">
+                        💡 Tips: Var specifik med din fråga för bästa hjälp!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-content">
+                    <h3>Matteområden</h3>
+                    <div class="math-categories">
+                        <button class="category-btn" data-category="algebra">
+                            📊 Algebra
+                        </button>
+                        <button class="category-btn" data-category="geometri">
+                            📐 Geometri
+                        </button>
+                        <button class="category-btn" data-category="statistik">
+                            📈 Statistik
+                        </button>
+                        <button class="category-btn" data-category="procent">
+                            📊 Procent
+                        </button>
+                        <button class="category-btn" data-category="ekvationer">
+                            ⚖️ Ekvationer
+                        </button>
+                    </div>
+
+                    <div class="quick-actions">
+                        <h3>Snabbhjälp</h3>
+                        <button class="quick-btn" data-question="Hur löser jag en ekvation?">
+                            Ekvationshjälp
+                        </button>
+                        <button class="quick-btn" data-question="Förklara procent">
+                            Procent
+                        </button>
+                        <button class="quick-btn" data-question="Vad är Pythagoras sats?">
+                            Pythagoras
+                        </button>
+                    </div>
+
+                    <div class="progress-section">
+                        <h3>Din framsteg</h3>
+                        <div class="progress-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="questionsAsked">0</span>
+                                <span class="stat-label">Frågor ställda</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="conceptsLearned">0</span>
+                                <span class="stat-label">Koncept lärt</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Professor tänker...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
