@@ -5,12 +5,14 @@
 ### 🚀 Major Update: Migration to GPT-5-mini
 
 #### **Added**
-- **GPT-5-mini Integration**: Migrerat från GPT-3.5-turbo till GPT-5-mini
+- **GPT-5-mini Integration**: Migrerat från GPT-3.5-turbo till GPT-5-mini som primär modell
+- **Intelligent Fallback System**: Automatisk växling till GPT-4o-mini om GPT-5-mini inte är tillgänglig
 - **Optimized Parameters**: 
   - Max tokens ökat från 1000 till 2048 för bättre svar
   - Temperature justerad till 0.6 för optimal prestanda
 - **Enhanced Performance**: Snabbare response times (1-3 sekunder vs 2-5 sekunder)
 - **Improved Mathematical Understanding**: GPT-5-mini är optimerad för matematik
+- **Seamless User Experience**: Ingen skillnad för användaren oavsett vilken modell som används
 
 #### **Changed**
 - **API Model**: `gpt-3.5-turbo` → `gpt-5-mini`

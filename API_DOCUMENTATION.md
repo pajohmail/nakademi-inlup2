@@ -223,11 +223,25 @@ done
 
 ## 📈 Prestanda
 
-### **Response Times (GPT-4o-mini)**
+### **Response Times (GPT-5-mini med fallback)**
+- **Primär modell**: GPT-5-mini (när tillgänglig)
+- **Fallback modell**: GPT-4o-mini (om GPT-5-mini misslyckas)
 - **Typisk**: 1-3 sekunder (snabbare än GPT-4)
 - **Timeout**: 30 sekunder
 - **Rate limit**: 10 requests/minut
 - **Max tokens**: 2048 (förbättrade svar)
+
+### **Intelligent Fallback System**
+```php
+// Försök GPT-5-mini först
+$model = 'gpt-5-mini';
+
+// Om GPT-5-mini misslyckas (HTTP 400), växla automatiskt till GPT-4o-mini
+if ($model === 'gpt-5-mini' && $httpCode === 400) {
+    $model = 'gpt-4o-mini';
+    // Skicka igen med fallback-modell
+}
+```
 
 ### **Resursanvändning**
 - **Memory**: 128MB limit
@@ -295,7 +309,7 @@ php -r "var_dump(include 'config.php');"
 ### **Ändra OpenAI Model**
 ```php
 // I api.php, sendToOpenAI funktionen
-'model' => 'gpt-4o-mini',    // Nuvarande: Optimerad för matematik
+'model' => 'gpt-5-mini',     // Primär: GPT-5-mini med fallback till GPT-4o-mini
 // eller
 'model' => 'gpt-4',          // Bättre kvalitet (mer kostnad)
 ```
