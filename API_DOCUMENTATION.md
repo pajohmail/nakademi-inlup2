@@ -223,7 +223,7 @@ done
 
 ## 📈 Prestanda
 
-### **Response Times (GPT-5-mini)**
+### **Response Times (GPT-4o-mini)**
 - **Typisk**: 1-3 sekunder (snabbare än GPT-4)
 - **Timeout**: 30 sekunder
 - **Rate limit**: 10 requests/minut
@@ -295,7 +295,7 @@ php -r "var_dump(include 'config.php');"
 ### **Ändra OpenAI Model**
 ```php
 // I api.php, sendToOpenAI funktionen
-'model' => 'gpt-5-mini',     // Nuvarande: Optimerad för matematik
+'model' => 'gpt-4o-mini',    // Nuvarande: Optimerad för matematik
 // eller
 'model' => 'gpt-4',          // Bättre kvalitet (mer kostnad)
 ```

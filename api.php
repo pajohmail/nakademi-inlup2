@@ -100,10 +100,10 @@ Kom ihåg: målet är att eleven ska förstå lösningen. Lycka till och ha tål
     ];
 
     $postData = [
-        'model' => 'gpt-5-mini',
+        'model' => 'gpt-4o-mini',
         'messages' => $messages,
         'max_tokens' => 2048,      // Öka för bättre svar
-        'temperature' => 0.6       // Justera för GPT-5-mini
+        'temperature' => 0.6       // Justera för GPT-4o-mini
     ];
 
     $ch = curl_init();
