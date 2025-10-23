@@ -4,7 +4,7 @@ En säker matematikassistent med skyddade API-nycklar via PHP backend.
 
 ## 🚀 Funktioner
 
-- **Säker API-hantering**: OpenAI API-nycklar skyddade via PHP backend
+- **Säker API-hantering**: OpenAI API-nycklar skyddade via PHP backend med GPT-5-mini
 - **Rate limiting**: Förhindrar missbruk med begränsade requests per minut
 - **CORS-säkerhet**: Säker kommunikation mellan frontend och backend
 - **Input-validering**: Säker hantering av användardata
