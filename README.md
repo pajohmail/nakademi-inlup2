@@ -60,9 +60,15 @@ cd nakademi_inlup2
 
 ## 🚀 Användning
 
+### **Lokal utveckling:**
 1. **Starta webbservern** (Apache med PHP)
 2. **Öppna** `index.html` i webbläsaren
 3. **Ställ mattefrågor** - API-nycklarna är säkert skyddade!
+
+### **Produktionsdeployment:**
+- **One.com**: Se [ONE_COM_DEPLOYMENT.md](ONE_COM_DEPLOYMENT.md) för steg-för-steg guide
+- **Checklista**: Använd [DEPLOYMENT_CHECKLIST.md](DEPLOYMENT_CHECKLIST.md) för säker deployment
+- **Konfiguration**: Kopiera `config.example.php` till `config.php` och uppdatera
 
 ## 📊 API-endpoints
 
