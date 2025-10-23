@@ -99,11 +99,13 @@ Kom ihåg: målet är att eleven ska förstå lösningen. Lycka till och ha tål
         ['role' => 'user', 'content' => $message]
     ];
 
+    // Försök GPT-5-mini först, fallback till GPT-4o-mini
+    $model = 'gpt-5-mini';
     $postData = [
-        'model' => 'gpt-4o-mini',
+        'model' => $model,
         'messages' => $messages,
         'max_tokens' => 2048,      // Öka för bättre svar
-        'temperature' => 0.6       // Justera för GPT-4o-mini
+        'temperature' => 0.6       // Justera för GPT-5-mini
     ];
 
     $ch = curl_init();
@@ -128,7 +130,22 @@ Kom ihåg: målet är att eleven ska förstå lösningen. Lycka till och ha tål
     }
 
     if ($httpCode !== 200) {
-        throw new Exception('OpenAI API Error: HTTP ' . $httpCode);
+        // Fallback till GPT-4o-mini om GPT-5-mini inte är tillgänglig
+        if ($model === 'gpt-5-mini' && $httpCode === 400) {
+            $model = 'gpt-4o-mini';
+            $postData['model'] = $model;
+            
+            // Skicka igen med fallback-modell
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($postData));
+            $response = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            
+            if ($httpCode !== 200) {
+                throw new Exception('OpenAI API Error: HTTP ' . $httpCode);
+            }
+        } else {
+            throw new Exception('OpenAI API Error: HTTP ' . $httpCode);
+        }
     }
 
     $data = json_decode($response, true);
