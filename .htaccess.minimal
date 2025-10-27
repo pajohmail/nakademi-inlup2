@@ -1,0 +1,21 @@
+# MatteProfessor - Minimal .htaccess för stegvis deployment
+
+# Skydda bara config.php
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Skydda loggfiler
+<Files "*.log">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+<Files "rate_limit.json">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Förhindra directory browsing
+Options -Indexes

@@ -45,7 +45,36 @@ public_html/
 └── config.php (skapas på servern)
 ```
 
-### **3. Skapa config.php på one.com**
+### **3. .htaccess Felsökning (VIKTIGT!)**
+
+#### **Problem: 500 Internal Server Error**
+Om du får 500-fel på HTML-filer, följ denna stegvisa process:
+
+#### **Steg 1: Testa utan .htaccess**
+1. **Ta bort .htaccess** från servern (eller byt namn till `.htaccess.backup`)
+2. **Testa:** `https://din-domän.one.com/index.html`
+3. **Om det fungerar** → problemet är med .htaccess
+
+#### **Steg 2: Använd minimal .htaccess**
+1. **Ladda upp** `.htaccess.minimal` som `.htaccess`
+2. **Testa igen**
+3. **Om det fungerar** → gradvis lägg till funktioner
+
+#### **Steg 3: Använd full .htaccess**
+1. **Ladda upp** `.htaccess.onecom` som `.htaccess`
+2. **Testa igen**
+3. **Om det fungerar** → alla säkerhetsfunktioner aktiva
+
+#### **Vanliga .htaccess-problem på one.com:**
+- `ServerTokens` och `ServerSignature` (server-nivå direktiv)
+- Blandning av Apache 2.2 och 2.4 syntax
+- `RequireAll` block som inte stöds
+- `mod_headers` eller `mod_deflate` inte aktiverat
+
+#### **Lösning:**
+Använd `.htaccess.onecom` som är optimerad för one.com!
+
+### **4. Skapa config.php på one.com**
 
 #### **Via one.com File Manager:**
 1. **Logga in** på one.com kontrollpanel
@@ -103,13 +132,27 @@ curl -I https://ditt-domännamn.one.com/config.php
 # Ska returnera 403 Forbidden
 ```
 
-### **5. Verifiera deployment**
+### **5. Testa deployment**
 
-#### **Testa appen:**
-1. **Gå till** `https://ditt-domännamn.one.com`
-2. **Kontrollera att sidan laddas** utan fel
-3. **Ställ en mattefråga** och se att AI:n svarar
-4. **Kontrollera webbläsarens konsol** för fel
+#### **Steg 1: Använd deployment-test.html**
+1. **Ladda upp** `deployment-test.html` till servern
+2. **Öppna** `https://din-domän.one.com/deployment-test.html`
+3. **Kör alla tester** för att verifiera funktionalitet
+
+#### **Steg 2: Grundläggande test**
+1. **Öppna** `https://din-domän.one.com/index.html`
+2. **Kontrollera** att sidan laddas
+3. **Kontrollera** att CSS och JavaScript laddas
+
+#### **Steg 3: API-test**
+1. **Skriv en mattefråga** i chatten
+2. **Kontrollera** att API svarar
+3. **Kontrollera** att svaret är korrekt
+
+#### **Steg 4: Säkerhetstest**
+1. **Försök komma åt** `https://din-domän.one.com/config.php`
+2. **Kontrollera** att du får 403 Forbidden
+3. **Kontrollera** att loggfiler är skyddade
 
 #### **Testa API:et:**
 ```bash

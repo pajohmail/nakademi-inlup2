@@ -22,14 +22,31 @@
 
 ## 🚀 Under Upload
 
-### **FTP/SFTP-upload:**
-- [ ] **Anslut till one.com** via FTP/SFTP
-- [ ] **Navigera till public_html** (eller webbsida-mapp)
-- [ ] **Ladda upp index.html**
+### **Stegvis deployment (VIKTIGT för one.com!):**
+
+#### **Steg 1: Testa utan .htaccess**
+- [ ] **Ladda upp index.html** (utan .htaccess)
+- [ ] **Testa:** `https://din-domän.one.com/index.html`
+- [ ] **Om 500-fel:** Kontakta one.com support
+- [ ] **Om fungerar:** Fortsätt till steg 2
+
+#### **Steg 2: Minimal .htaccess**
+- [ ] **Ladda upp .htaccess.minimal** som `.htaccess`
+- [ ] **Testa igen** - Ska fortfarande fungera
+- [ ] **Om 500-fel:** Problem med filskydd-direktiv
+- [ ] **Om fungerar:** Fortsätt till steg 3
+
+#### **Steg 3: Full .htaccess**
+- [ ] **Ladda upp .htaccess.onecom** som `.htaccess`
+- [ ] **Testa igen** - Ska fungera med alla säkerhetsfunktioner
+- [ ] **Om 500-fel:** Problem med headers/komprimering
+- [ ] **Om fungerar:** Fortsätt till steg 4
+
+#### **Steg 4: Resten av filerna**
 - [ ] **Ladda upp script.js**
 - [ ] **Ladda upp styles.css**
 - [ ] **Ladda upp api.php**
-- [ ] **Ladda upp .htaccess**
+- [ ] **Ladda upp deployment-test.html**
 - [ ] **Ladda upp .gitignore**
 - [ ] **Ladda upp README.md** (valfritt)
 
@@ -54,6 +71,12 @@
 - [ ] **api.php** - 755 (executable)
 - [ ] **.htaccess** - 644 (readable)
 - [ ] **HTML/CSS/JS** - 644 (readable)
+
+### **Stegvis testning:**
+- [ ] **Testa deployment-test.html** först
+- [ ] **Kör alla automatiska tester**
+- [ ] **Kontrollera att alla tester passerar**
+- [ ] **Om fel:** Följ felsökningsguiden
 
 ## 🔒 Säkerhetstester
 

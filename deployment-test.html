@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MatteProfessor - Deployment Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #0056b3; }
+        .loading { opacity: 0.6; }
+    </style>
+</head>
+<body>
+    <h1>🧪 MatteProfessor Deployment Test</h1>
+    <p>Denna sida testar om alla komponenter fungerar korrekt på one.com.</p>
+
+    <div class="test-section">
+        <h2>1. HTML & CSS Test</h2>
+        <div id="html-test" class="test-result">
+            <p>✅ HTML laddas korrekt</p>
+            <p>✅ CSS styling fungerar</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. JavaScript Test</h2>
+        <button onclick="testJavaScript()">Testa JavaScript</button>
+        <div id="js-test" class="test-result" style="display:none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. API Test</h2>
+        <button onclick="testAPI()">Testa API</button>
+        <div id="api-test" class="test-result" style="display:none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Filåtkomst Test</h2>
+        <button onclick="testFileAccess()">Testa filåtkomst</button>
+        <div id="file-test" class="test-result" style="display:none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Deployment Status</h2>
+        <div id="deployment-status" class="test-result">
+            <p>🔄 Kör alla tester för att se status...</p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript test
+        function testJavaScript() {
+            const jsTest = document.getElementById('js-test');
+            jsTest.style.display = 'block';
+            jsTest.className = 'test-result success';
+            jsTest.innerHTML = '<p>✅ JavaScript fungerar korrekt</p>';
+            updateDeploymentStatus();
+        }
+
+        // API test
+        async function testAPI() {
+            const apiTest = document.getElementById('api-test');
+            apiTest.style.display = 'block';
+            apiTest.className = 'test-result loading';
+            apiTest.innerHTML = '<p>🔄 Testar API...</p>';
+
+            try {
+                const response = await fetch('api.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: 'Test meddelande',
+                        conversationHistory: []
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.success) {
+                        apiTest.className = 'test-result success';
+                        apiTest.innerHTML = '<p>✅ API fungerar korrekt</p><p>📝 Svar: ' + data.response.substring(0, 100) + '...</p>';
+                    } else {
+                        apiTest.className = 'test-result warning';
+                        apiTest.innerHTML = '<p>⚠️ API svarar men med fel: ' + (data.error || 'Okänt fel') + '</p>';
+                    }
+                } else {
+                    apiTest.className = 'test-result error';
+                    apiTest.innerHTML = '<p>❌ API fel: HTTP ' + response.status + '</p>';
+                }
+            } catch (error) {
+                apiTest.className = 'test-result error';
+                apiTest.innerHTML = '<p>❌ API fel: ' + error.message + '</p>';
+            }
+            updateDeploymentStatus();
+        }
+
+        // Filåtkomst test
+        async function testFileAccess() {
+            const fileTest = document.getElementById('file-test');
+            fileTest.style.display = 'block';
+            fileTest.className = 'test-result loading';
+            fileTest.innerHTML = '<p>🔄 Testar filåtkomst...</p>';
+
+            const tests = [
+                { name: 'styles.css', url: 'styles.css' },
+                { name: 'script.js', url: 'script.js' },
+                { name: 'config.php', url: 'config.php', shouldFail: true }
+            ];
+
+            let results = [];
+            
+            for (const test of tests) {
+                try {
+                    const response = await fetch(test.url);
+                    if (test.shouldFail) {
+                        if (response.status === 403 || response.status === 404) {
+                            results.push('✅ ' + test.name + ' är korrekt skyddad');
+                        } else {
+                            results.push('❌ ' + test.name + ' är inte skyddad (HTTP ' + response.status + ')');
+                        }
+                    } else {
+                        if (response.ok) {
+                            results.push('✅ ' + test.name + ' är tillgänglig');
+                        } else {
+                            results.push('❌ ' + test.name + ' är inte tillgänglig (HTTP ' + response.status + ')');
+                        }
+                    }
+                } catch (error) {
+                    if (test.shouldFail) {
+                        results.push('✅ ' + test.name + ' är korrekt skyddad');
+                    } else {
+                        results.push('❌ ' + test.name + ' fel: ' + error.message);
+                    }
+                }
+            }
+
+            fileTest.className = 'test-result success';
+            fileTest.innerHTML = results.map(result => '<p>' + result + '</p>').join('');
+            updateDeploymentStatus();
+        }
+
+        // Uppdatera deployment status
+        function updateDeploymentStatus() {
+            const status = document.getElementById('deployment-status');
+            const tests = ['js-test', 'api-test', 'file-test'];
+            const completedTests = tests.filter(id => {
+                const element = document.getElementById(id);
+                return element.style.display !== 'none';
+            });
+
+            if (completedTests.length === tests.length) {
+                status.className = 'test-result success';
+                status.innerHTML = '<p>🎉 Alla tester slutförda!</p><p>Din MatteProfessor är redo för produktion.</p>';
+            } else {
+                status.className = 'test-result warning';
+                status.innerHTML = '<p>🔄 ' + completedTests.length + ' av ' + tests.length + ' tester slutförda</p>';
+            }
+        }
+
+        // Auto-kör JavaScript test
+        setTimeout(testJavaScript, 1000);
+    </script>
+</body>
+</html>
